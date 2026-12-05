@@ -1,0 +1,143 @@
+<Window x:Class="OverlayConfig.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:OverlayConfig"
+        Title="Overlay Config" Width="448" SizeToContent="Height"
+        ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        Background="#17151F" Foreground="#F4F0FA"
+        FontFamily="Segoe UI" FontSize="13">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Subtle" Color="#C3BCCF" />
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="12,5" />
+            <Setter Property="MinHeight" Value="29" />
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="6,3" />
+            <Setter Property="MinHeight" Value="28" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="MinHeight" Value="29" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+    </Window.Resources>
+
+    <StackPanel Margin="20,16,20,16">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Overlay Config" FontSize="23" FontWeight="SemiBold" />
+            <CheckBox x:Name="ArmToggle" Grid.Column="1" Content="_Armed"
+                      Foreground="{StaticResource Subtle}" VerticalAlignment="Center"
+                      Click="ToggleArmed" />
+        </Grid>
+
+        <Grid Margin="0,14,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="110" />
+            </Grid.ColumnDefinitions>
+            <Label Content="_Start both" Target="{Binding ElementName=SharedKey}" Foreground="{StaticResource Subtle}"
+                   Padding="0" VerticalAlignment="Center" />
+            <Button x:Name="SharedKey" Grid.Column="1" Click="RecordShortcut"
+                    AutomationProperties.Name="Record start both hotkey" />
+        </Grid>
+
+        <Border Margin="0,12,0,0" Padding="8,8,8,5" Background="#211D2D"
+                BorderBrush="#393146" BorderThickness="1" CornerRadius="10">
+            <UniformGrid Columns="2">
+                <StackPanel>
+                    <local:TimerIcon x:Name="PreviewEndurance" />
+                    <TextBlock Text="Endurance" HorizontalAlignment="Center" Foreground="#FFE596" />
+                </StackPanel>
+                <StackPanel>
+                    <local:TimerIcon x:Name="PreviewStrike" IsStrike="True" />
+                    <TextBlock Text="Decisive Strike" HorizontalAlignment="Center" Foreground="#F2BAFC" />
+                </StackPanel>
+            </UniformGrid>
+        </Border>
+
+        <Grid Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button Content="_Test timers" Click="TestTimers" />
+            <Button x:Name="PositionButton" Grid.Column="2" Content="_Position overlay" Click="TogglePosition" />
+        </Grid>
+
+        <Grid Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="220" />
+            </Grid.ColumnDefinitions>
+            <Label Content="_Monitor" Target="{Binding ElementName=Monitors}" Foreground="{StaticResource Subtle}"
+                   Padding="0" VerticalAlignment="Center" />
+            <ComboBox x:Name="Monitors" Grid.Column="1" DisplayMemberPath="Label"
+                      SelectionChanged="MonitorChanged" DropDownOpened="MonitorListOpened"
+                      AutomationProperties.Name="Overlay monitor" />
+        </Grid>
+
+        <Grid Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Label Content="Timer _number color" Target="{Binding ElementName=PickColorButton}"
+                   Foreground="{StaticResource Subtle}" Padding="0" VerticalAlignment="Center" />
+            <Button x:Name="PickColorButton" Grid.Column="1" Click="PickNumberColor"
+                    AutomationProperties.Name="Choose timer number color">
+                <StackPanel Orientation="Horizontal">
+                    <Border x:Name="NumberSwatch" Width="15" Height="15" BorderBrush="#707070"
+                            BorderThickness="1" CornerRadius="3" VerticalAlignment="Center" />
+                    <TextBlock x:Name="NumberColorLabel" Margin="7,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+        </Grid>
+
+        <Expander Margin="0,12,0,0" Header="Durations and individual hotkeys" Foreground="{StaticResource Subtle}">
+            <Grid Margin="4,8,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="62" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="130" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Column="1" Text="Seconds" Margin="0,0,0,4" />
+                <TextBlock Grid.Column="3" Text="Hotkey" Margin="0,0,0,4" />
+
+                <TextBlock Grid.Row="1" Text="Endurance" VerticalAlignment="Center" />
+                <TextBox x:Name="EnduranceSeconds" Grid.Row="1" Grid.Column="1" MaxLength="3"
+                         AutomationProperties.Name="Endurance duration in seconds" />
+                <Button x:Name="EnduranceKey" Grid.Row="1" Grid.Column="3" Click="RecordShortcut"
+                        AutomationProperties.Name="Record Endurance hotkey" />
+
+                <TextBlock Grid.Row="2" Text="Decisive Strike" VerticalAlignment="Center" />
+                <TextBox x:Name="StrikeSeconds" Grid.Row="2" Grid.Column="1" MaxLength="3" Margin="0,6,0,0"
+                         AutomationProperties.Name="Decisive Strike duration in seconds" />
+                <Button x:Name="StrikeKey" Grid.Row="2" Grid.Column="3" Margin="0,6,0,0"
+                        Click="RecordShortcut" AutomationProperties.Name="Record Decisive Strike hotkey" />
+            </Grid>
+        </Expander>
+
+        <Grid Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="Status" Foreground="{StaticResource Subtle}" VerticalAlignment="Center"
+                       TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+            <Button x:Name="SaveButton" Grid.Column="2" Click="SaveSettings" Content="_Save settings" />
+        </Grid>
+    </StackPanel>
+</Window>
